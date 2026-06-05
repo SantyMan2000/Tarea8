@@ -4,9 +4,9 @@ import java.time.LocalDate;
 import java.util.List;
 
 import ec.edu.uce.application.service.EstudianteService;
-
+import ec.edu.uce.application.service.ProfesorService;
 import ec.edu.uce.domain.model.Estudiante;
-
+import ec.edu.uce.domain.model.Profesor;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -23,6 +23,8 @@ public class main {
  
         @Inject
         private EstudianteService estudianteService;
+        @Inject
+        private ProfesorService profesorService;
  
         @Override
         public int run(String... args) {
@@ -53,6 +55,16 @@ public class main {
                 estudianteService.consultarDinamicoCriteria("santiago", "Saltos");
                 estudianteService.consultarDinamicoCriteria(null, null);
 
+                /////////////
+                System.out.println("INICIANDO PRUEBA PROFESOR");
+                Profesor profesor = new Profesor();
+
+                profesor.setNombre("Juan");
+                profesor.setApellido("Perez");
+                profesor.setEspecialidad("Programacion");
+
+                profesorService.guardar(profesor);
+                profesorService.listarTodos();
 
             
             return 0;
