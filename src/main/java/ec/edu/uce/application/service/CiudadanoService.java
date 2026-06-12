@@ -6,14 +6,16 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 
 @ApplicationScoped
-
 public class CiudadanoService {
-
 
     @Inject
     private CiudadanoRepository ciudadanoRepository;
+
     public void guardar(Ciudadano ciudadano) {
         this.ciudadanoRepository.crear(ciudadano);
     }
 
+    public Ciudadano buscarPorId(Integer id) {
+        return this.ciudadanoRepository.seleccionarPorId(id);
+    }
 }

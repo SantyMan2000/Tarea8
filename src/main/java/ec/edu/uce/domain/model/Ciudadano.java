@@ -7,6 +7,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
@@ -17,13 +18,25 @@ public class Ciudadano {
     @Id
     @SequenceGenerator(name = "seq_ciudadano_generador", sequenceName = "seq_ciudadano", allocationSize = 1)
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "seq_ciudadano_generador")
-
     @Column(name = "id")
     private Integer id;
     @Column(name = "nombre")
     private String nombre;
     @Column(name = "fecha_nacimiento")
-    private LocalDateTime fechaNacimiento;
+    private LocalDateTime fechaNacimiento; 
+
+    @OneToOne(mappedBy = "ciudadano")
+    private Pasaporte pasaporte;
+
+    public Pasaporte getPasaporte() {
+    return pasaporte;
+    }
+
+    public void setPasaporte(Pasaporte pasaporte) {
+    this.pasaporte = pasaporte;
+    }
+
+   
     public Integer getId() {
         return id;
     }

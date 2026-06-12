@@ -21,14 +21,12 @@ public class CiudadanoRepositoryImpl implements CiudadanoRepository {
 
     @Override
     public Ciudadano seleccionarPorId(Integer id) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'seleccionarPorId'");
+    return this.em.find(Ciudadano.class, id);
     }
 
     @Override
     public void actualizar(Ciudadano ciudadano) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
+    this.em.merge(ciudadano);
     }
  
 }

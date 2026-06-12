@@ -1,6 +1,7 @@
 package ec.edu.uce;
  
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 import ec.edu.uce.application.service.CiudadanoService;
@@ -12,6 +13,8 @@ import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
 import jakarta.inject.Inject;
+import ec.edu.uce.domain.model.Pasaporte;
+import ec.edu.uce.application.service.PasaporteService;
  
 @QuarkusMain
 public class main {
@@ -27,6 +30,9 @@ public class main {
 
         @Inject
         private CiudadanoService ciudadanoService;
+
+        @Inject
+        private PasaporteService pasaporteService;
  
         @Override
         public int run(String... args) {
@@ -58,8 +64,39 @@ public class main {
                 estudianteService.consultarDinamicoCriteria(null, null);
 
                 System.out.println("--- Pruebas de Ciudadanos ---");
+
                 Ciudadano c1 = new Ciudadano();
-                c1.setId(1);
+                c1.setNombre("Santiago");
+                c1.setFechaNacimiento(LocalDateTime.of(2000, 5, 10, 0, 0));
+
+                ciudadanoService.guardar(c1);
+
+                System.out.println(c1);
+
+                System.out.println("\n--- PRUEBA ONE TO ONE (PASAPORTE) ---");
+
+                // Crear ciudadano
+                Ciudadano c = new Ciudadano();
+                c.setNombre("Carlos Ramirez");
+                c.setFechaNacimiento(LocalDateTime.of(1998, 3, 10, 0, 0));
+
+                ciudadanoService.guardar(c);
+
+                // Crear pasaporte
+                Pasaporte p = new Pasaporte();
+                p.setNumero("ECU-998877");
+                p.setPaisEmision("Ecuador");
+
+                // RELACIÓN
+                p.setCiudadano(c);
+
+                // guardar pasaporte
+                pasaporteService.guardar(p);
+
+                System.out.println("Pasaporte guardado:");
+                System.out.println(p);
+                System.out.println("Ciudadano asociado:");
+                System.out.println(c);
             
             return 0;
         }
