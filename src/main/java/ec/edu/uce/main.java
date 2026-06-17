@@ -80,7 +80,7 @@ public class main {
                 c.setNombre("Carlos Ramirez");
                 c.setFechaNacimiento(LocalDateTime.of(1998, 3, 10, 0, 0));
 
-                ciudadanoService.guardar(c);
+                //ciudadanoService.guardar(c);
 
                 // Crear pasaporte
                 Pasaporte p = new Pasaporte();

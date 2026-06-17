@@ -16,6 +16,8 @@ public class Pasaporte {
     @Column(name = "pais_emision")
     private String paisEmision;
 
+    
+
     @OneToOne
     @JoinColumn(name = "ciudadano_id")
     private Ciudadano ciudadano;
