@@ -7,6 +7,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.NamedQueries;
 import jakarta.persistence.NamedQuery;
 import jakarta.persistence.SequenceGenerator;
@@ -40,7 +42,20 @@ public class Estudiante {
  
     @Column(name = "estu_fecha_nacimiento")
     private LocalDate fechaNacimiento;
+
+    @ManyToOne
+    @JoinColumn(name = "estu_facultad")
+
+    private Facultad  facultad;
  
+    public Facultad getFacultad() {
+        return facultad;
+    }
+
+    public void setFacultad(Facultad facultad) {
+        this.facultad = facultad;
+    }
+
     public Integer getId() {
         return id;
     }

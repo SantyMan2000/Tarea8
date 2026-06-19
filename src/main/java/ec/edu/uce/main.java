@@ -1,30 +1,31 @@
 package ec.edu.uce;
- 
+
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
 import ec.edu.uce.application.service.CiudadanoService;
 import ec.edu.uce.application.service.EstudianteService;
+import ec.edu.uce.application.service.FacultadService;
 import ec.edu.uce.domain.model.Ciudadano;
 import ec.edu.uce.domain.model.Estudiante;
-
+import ec.edu.uce.domain.model.Facultad;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
 import jakarta.inject.Inject;
 import ec.edu.uce.domain.model.Pasaporte;
 import ec.edu.uce.application.service.PasaporteService;
- 
+
 @QuarkusMain
 public class main {
- 
+
     public static void main(String... args) {
         Quarkus.run(App.class, args);
     }
- 
+
     public static class App implements QuarkusApplication {
- 
+
         @Inject
         private EstudianteService estudianteService;
 
@@ -33,74 +34,101 @@ public class main {
 
         @Inject
         private PasaporteService pasaporteService;
- 
+
+        @Inject
+        private FacultadService facultadService;
+
         @Override
         public int run(String... args) {
- 
-           /* */ System.out.println("--- Iniciando Pruebas de Estudiantes ---");
-            // Listar Estudiante
-            estudianteService.listarTodos();
-            // Buscar por nombre
-            estudianteService.consultarPorNombre("santiago");
-            // Buscar por cedula
-           // estudianteService.consultarPorCedula("1234567890");
 
-            estudianteService.consultarPorGenero("M");
-            estudianteService.consultarPorGeneroTyped("F");
+            /*
+             * System.out.println("--- Iniciando Pruebas de Estudiantes ---");
+             * // Listar Estudiante
+             * estudianteService.listarTodos();
+             * // Buscar por nombre
+             * estudianteService.consultarPorNombre("santiago");
+             * // Buscar por cedula
+             * // estudianteService.consultarPorCedula("1234567890");
+             * 
+             * estudianteService.consultarPorGenero("M");
+             * estudianteService.consultarPorGeneroTyped("F");
+             * 
+             * estudianteService.consultarPorRangoFecha(LocalDate.of(2010, 1, 1),
+             * LocalDate.of(2020, 12, 31));
+             * 
+             * estudianteService.contarEstudiantes();
+             * 
+             * estudianteService.listarTodosNative();
+             * 
+             * estudianteService.listarTodosCriteria();
+             * 
+             * estudianteService.consultarPorNombreCriteria("santiago");
+             * 
+             * estudianteService.consultarDinamicoCriteria("santiago", null);
+             * estudianteService.consultarDinamicoCriteria(null, "Saltos");
+             * estudianteService.consultarDinamicoCriteria("santiago", "Saltos");
+             * estudianteService.consultarDinamicoCriteria(null, null);
+             * 
+             * System.out.println("--- Pruebas de Ciudadanos ---");
+             * 
+             * Ciudadano c1 = new Ciudadano();
+             * c1.setNombre("Santiago");
+             * c1.setFechaNacimiento(LocalDateTime.of(2000, 5, 10, 0, 0));
+             * 
+             * ciudadanoService.guardar(c1);
+             * 
+             * System.out.println(c1);
+             * 
+             * System.out.println("\n--- PRUEBA ONE TO ONE (PASAPORTE) ---");
+             * 
+             * // Crear ciudadano
+             * Ciudadano c = new Ciudadano();
+             * c.setNombre("Carlos Ramirez");
+             * c.setFechaNacimiento(LocalDateTime.of(1998, 3, 10, 0, 0));
+             * 
+             * //ciudadanoService.guardar(c);
+             * 
+             * // Crear pasaporte
+             * Pasaporte p = new Pasaporte();
+             * p.setNumero("ECU-998877");
+             * p.setPaisEmision("Ecuador");
+             * 
+             * // RELACIÓN
+             * p.setCiudadano(c);
+             * 
+             * // guardar pasaporte
+             * pasaporteService.guardar(p);
+             * 
+             * System.out.println("Pasaporte guardado:");
+             * System.out.println(p);
+             * System.out.println("Ciudadano asociado:");
+             * System.out.println(c);
+             */
 
-            estudianteService.consultarPorRangoFecha(LocalDate.of(2010, 1, 1), LocalDate.of(2020, 12, 31));
+            System.out.println("ONETOMANY");
 
-            estudianteService.contarEstudiantes();
+            Facultad facultad = new Facultad();
+            facultad.setNombre("Ingenieria en Sistemas");
 
-            estudianteService.listarTodosNative();
+            facultadService.guardar(facultad);
 
-            estudianteService.listarTodosCriteria();
+            Estudiante estudiante = new Estudiante();
+            estudiante.setNombre("Santiago");
+            estudiante.setApellido("Saltos");
+            estudiante.setGenero("M");
+            estudiante.setFechaNacimiento(LocalDate.of(2000, 5, 10));
 
-             estudianteService.consultarPorNombreCriteria("santiago");
+            estudiante.setFacultad(facultad);
 
-                estudianteService.consultarDinamicoCriteria("santiago", null);
-                estudianteService.consultarDinamicoCriteria(null, "Saltos");
-                estudianteService.consultarDinamicoCriteria("santiago", "Saltos");
-                estudianteService.consultarDinamicoCriteria(null, null);
+            estudianteService.guardar(estudiante);
 
-                System.out.println("--- Pruebas de Ciudadanos ---");
+            System.out.println("Facultad guardada:");
+            System.out.println(facultad);
 
-                Ciudadano c1 = new Ciudadano();
-                c1.setNombre("Santiago");
-                c1.setFechaNacimiento(LocalDateTime.of(2000, 5, 10, 0, 0));
+            System.out.println("Estudiante guardado:");
+            System.out.println(estudiante.getNombre()+ " - "+ estudiante.getFacultad().getNombre());
 
-                ciudadanoService.guardar(c1);
-
-                System.out.println(c1);
-
-                System.out.println("\n--- PRUEBA ONE TO ONE (PASAPORTE) ---");
-
-                // Crear ciudadano
-                Ciudadano c = new Ciudadano();
-                c.setNombre("Carlos Ramirez");
-                c.setFechaNacimiento(LocalDateTime.of(1998, 3, 10, 0, 0));
-
-                //ciudadanoService.guardar(c);
-
-                // Crear pasaporte
-                Pasaporte p = new Pasaporte();
-                p.setNumero("ECU-998877");
-                p.setPaisEmision("Ecuador");
-
-                // RELACIÓN
-                p.setCiudadano(c);
-
-                // guardar pasaporte
-                pasaporteService.guardar(p);
-
-                System.out.println("Pasaporte guardado:");
-                System.out.println(p);
-                System.out.println("Ciudadano asociado:");
-                System.out.println(c);
-            
             return 0;
         }
     }
 }
-
- 
