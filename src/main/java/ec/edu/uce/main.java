@@ -8,6 +8,7 @@ import ec.edu.uce.application.service.CiudadanoService;
 import ec.edu.uce.application.service.EstudianteService;
 import ec.edu.uce.application.service.FacultadService;
 import ec.edu.uce.domain.model.Ciudadano;
+import ec.edu.uce.domain.model.Curso;
 import ec.edu.uce.domain.model.Estudiante;
 import ec.edu.uce.domain.model.Facultad;
 import io.quarkus.runtime.Quarkus;
@@ -15,7 +16,9 @@ import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
 import jakarta.inject.Inject;
 import ec.edu.uce.domain.model.Pasaporte;
+import ec.edu.uce.domain.model.Profesor;
 import ec.edu.uce.application.service.PasaporteService;
+import ec.edu.uce.application.service.ProfesorService;
 
 @QuarkusMain
 public class main {
@@ -37,6 +40,9 @@ public class main {
 
         @Inject
         private FacultadService facultadService;
+
+        @Inject
+        private ProfesorService profesorService;
 
         @Override
         public int run(String... args) {
@@ -105,28 +111,55 @@ public class main {
              * System.out.println(c);
              */
 
-            System.out.println("ONETOMANY");
+            /*
+             * System.out.println("ONETOMANY");
+             * 
+             * Facultad facultad = new Facultad();
+             * facultad.setNombre("Ingenieria en Sistemas");
+             * 
+             * facultadService.guardar(facultad);
+             * 
+             * Estudiante estudiante = new Estudiante();
+             * estudiante.setNombre("Santiago");
+             * estudiante.setApellido("Saltos");
+             * estudiante.setGenero("M");
+             * estudiante.setFechaNacimiento(LocalDate.of(2000, 5, 10));
+             * 
+             * estudiante.setFacultad(facultad);
+             * 
+             * estudianteService.guardar(estudiante);
+             * 
+             * System.out.println("Facultad guardada:");
+             * System.out.println(facultad);
+             * 
+             * System.out.println("Estudiante guardado:");
+             * System.out.println(estudiante.getNombre()+ " - "+
+             * estudiante.getFacultad().getNombre());
+             */
+            System.out.println("MANY TO MANY");
 
-            Facultad facultad = new Facultad();
-            facultad.setNombre("Ingenieria en Sistemas");
+            Curso c1 = new Curso();
+            c1.setNombre("Programacion Avanzada");
 
-            facultadService.guardar(facultad);
+            Curso c2 = new Curso();
+            c2.setNombre("Base de Datos");
 
-            Estudiante estudiante = new Estudiante();
-            estudiante.setNombre("Santiago");
-            estudiante.setApellido("Saltos");
-            estudiante.setGenero("M");
-            estudiante.setFechaNacimiento(LocalDate.of(2000, 5, 10));
+            // Crear profesor
+            Profesor p1 = new Profesor();
+            p1.setNombre("Juan Perez");
 
-            estudiante.setFacultad(facultad);
+            // Asociar cursos al profesor
+            p1.setCursos(List.of(c1, c2));
 
-            estudianteService.guardar(estudiante);
+            // Guardar profesor
+            profesorService.guardar(p1);
 
-            System.out.println("Facultad guardada:");
-            System.out.println(facultad);
+            System.out.println("Profesor guardado:");
+            System.out.println(p1.getNombre());
 
-            System.out.println("Estudiante guardado:");
-            System.out.println(estudiante.getNombre()+ " - "+ estudiante.getFacultad().getNombre());
+            for (Curso c : p1.getCursos()) {
+                System.out.println("Curso: " + c.getNombre());
+            }
 
             return 0;
         }
