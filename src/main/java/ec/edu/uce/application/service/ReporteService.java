@@ -15,6 +15,7 @@ public class ReporteService {
     private ReporteRepositoryImpl reporteRepositoryImpl;
 
     @MedirTiempo
+    @Transactional(Transactional.TxType.REQUIRES_NEW)
  
     public void guardar(Reporte reporte) {
  
@@ -29,6 +30,11 @@ public class ReporteService {
  
         return Reporte.findById(id);
  
+    }
+
+    public void generarReportePedido() {
+        System.out.println("ReporteService ejecutándose en: " + Thread.currentThread().getName());
+        try { Thread.sleep(2000); } catch (InterruptedException e) { e.printStackTrace(); }
     }
  
 }

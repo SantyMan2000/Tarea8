@@ -15,6 +15,7 @@ public class MailService {
     private MailRepositoryImpl mailRepositoryImpl;
 
     @MedirTiempo
+    @Transactional(Transactional.TxType.REQUIRES_NEW)
  
     public void guardar(Mail mail) {
  
@@ -29,6 +30,11 @@ public class MailService {
  
         return Mail.findById(id);
  
+    }
+
+    public void enviarCorreoConfirmacion() {
+        System.out.println("MailService ejecutándose en: " + Thread.currentThread().getName());
+        try { Thread.sleep(2000); } catch (InterruptedException e) { e.printStackTrace(); }
     }
  
 }
