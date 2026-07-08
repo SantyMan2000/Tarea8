@@ -1,19 +1,32 @@
 package uce.edu.pa2.api.deberestudiante.application.service;
 
+
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
+import jakarta.persistence.EntityManager;
+import jakarta.transaction.Transactional;
+
 import uce.edu.pa2.api.deberestudiante.domain.model.Auditoria;
-import uce.edu.pa2.api.deberestudiante.domain.repository.IAuditoriaRepository;
+
+
 
 @ApplicationScoped
 public class AuditoriaServiceImpl implements IAuditoriaService {
 
+
+
     @Inject
-    private IAuditoriaRepository auditoriaRepository;
+    EntityManager em;
+
+
 
     @Override
+    @Transactional
     public void guardarAuditoria(Auditoria auditoria) {
-        auditoriaRepository.insertar(auditoria);
+
+        em.persist(auditoria);
+
     }
+
 
 }
