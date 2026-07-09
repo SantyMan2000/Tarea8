@@ -11,6 +11,7 @@ import jakarta.transaction.Transactional;
 
 import uce.edu.pa2.api.deberestudiante.domain.model.Estudiante;
 import uce.edu.pa2.api.deberestudiante.domain.repository.IEstudianteRepository;
+import uce.edu.pa2.api.deberestudiante.interceptor.Archivo;
 import uce.edu.pa2.api.deberestudiante.interceptor.AuditoriaIntercept;
 
 
@@ -27,7 +28,7 @@ public class EstudianteServiceImpl implements IEstudianteService {
 
     @Override
     @Transactional
-    @AuditoriaIntercept
+    @Archivo
     public void guardar(Estudiante estudiante) {
 
         estudianteRepository.insertar(estudiante);
@@ -39,7 +40,7 @@ public class EstudianteServiceImpl implements IEstudianteService {
 
     @Override
     @Transactional
-    @AuditoriaIntercept
+    
     public void actualizar(Estudiante estudiante) {
 
         estudianteRepository.actualizar(estudiante);
@@ -51,7 +52,7 @@ public class EstudianteServiceImpl implements IEstudianteService {
 
     @Override
     @Transactional
-    @AuditoriaIntercept
+    
     public void eliminar(Integer id) {
 
         estudianteRepository.eliminar(id);

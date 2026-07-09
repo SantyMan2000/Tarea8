@@ -6,6 +6,13 @@ import jakarta.persistence.*;
 @Table(name = "estudiante")
 public class Estudiante {
 
+@Override
+public String toString() {
+    return "Id: " + id +
+           ", Nombre: " + nombre +
+           ", Apellido: " + apellido;
+}
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;

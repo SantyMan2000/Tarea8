@@ -1,0 +1,14 @@
+=================================
+Fecha: 2026-07-08T19:05:15.273583500
+Metodo: guardar
+Argumentos:
+Estudiante [id=1, nombre=Santiago, apellido=Saltos]
+=================================
+
+=================================
+Fecha: 2026-07-08T19:07:39.255673100
+Metodo: guardar
+Argumentos:
+Id: 1, Nombre: Santiago, Apellido: Saltos
+=================================
+
